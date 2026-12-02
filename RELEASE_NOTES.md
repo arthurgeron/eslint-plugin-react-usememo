@@ -1,5 +1,10 @@
 # Release notes (draft)
 
+## 3.0.3
+
+### Changes
+- Upgrade TypeScript to 6.0.3 and migrate `tsconfig.json` off options deprecated in TypeScript 6 (`baseUrl`, `moduleResolution: node`).
+
 ## 3.0.2
 
 ### Security

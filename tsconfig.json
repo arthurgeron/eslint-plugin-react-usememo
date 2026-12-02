@@ -3,9 +3,14 @@
     "target": "ES2015",
     "strict": true,
     "outDir": "dist",
-    "moduleResolution": "node",
+    "rootDir": "./",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "esModuleInterop": true,
-    "baseUrl": "./",
+    "types": ["node", "jest"],
+    "paths": {
+      "src/*": ["./src/*"]
+    },
     "noEmitOnError": false
   },
 }
