@@ -223,16 +223,24 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Use Node.js 23.10.0
+      - name: Read .tool-versions
+        id: tool-versions
+        run: |
+          NODE_VERSION=$(grep "nodejs" .tool-versions | awk '{print $2}')
+          YARN_VERSION=$(grep "yarn" .tool-versions | awk '{print $2}')
+          echo "node_version=$NODE_VERSION" >> $GITHUB_OUTPUT
+          echo "yarn_version=$YARN_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Use Node.js from .tool-versions
         uses: actions/setup-node@v6
         with:
-          node-version: 23.10.0
+          node-version: ${{ steps.tool-versions.outputs.node_version }}
           cache: 'yarn'
           cache-dependency-path: '**/yarn.lock'
           
-      - name: Setup Yarn 1.22.22
+      - name: Setup Yarn from .tool-versions
         run: |
-          npm install -g yarn@1.22.22
+          npm install -g yarn@${{ steps.tool-versions.outputs.yarn_version }}
 
       - name: Restore node_modules
         uses: actions/cache@v5

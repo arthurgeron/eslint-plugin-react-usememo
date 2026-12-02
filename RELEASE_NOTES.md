@@ -1,5 +1,15 @@
 # Release notes (draft)
 
+## 3.1.0
+
+### Security
+- Bump bundled `minimatch` to 11.0.10 (and its `brace-expansion`) and `uuid` to 14.0.3, clearing the advisories reported in #65.
+
+### Changes
+- `minimatch` 11 requires Node 20 or >= 22.
+- Upgrade dev tooling: Jest 30, knip 6, commitlint 21, Rollup 4.69, `@typescript-eslint` 8.74.
+- Remove the unusable `react-scripts` setup from the v9 example, which now only runs the linter.
+
 ## 3.0.0
 
 ### Breaking changes
