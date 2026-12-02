@@ -26,11 +26,6 @@ This project uses:
    yarn lint
    ```
 
-3. Start the development server:
-   ```
-   yarn start
-   ```
-
 ## ESLint Plugin Configuration
 
 The plugin is configured in `eslint.config.js` using the flat configuration format:
