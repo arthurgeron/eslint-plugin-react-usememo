@@ -69,7 +69,6 @@
   },
   "resolutions": {
     "glob": "15.0.0",
-    "**/glob/minimatch": "11.0.10",
     "**/test-exclude/minimatch": "11.0.10"
   }
 }
