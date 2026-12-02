@@ -1,6 +1,6 @@
 # Release notes (draft)
 
-## 3.1.0
+## 3.0.2
 
 ### Security
 - Bump bundled `minimatch` to 11.0.10 (and its `brace-expansion`) and `uuid` to 14.0.3, clearing the advisories reported in #65.
