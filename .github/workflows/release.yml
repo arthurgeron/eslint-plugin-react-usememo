@@ -175,6 +175,9 @@ jobs:
     name: Release version
     runs-on: ubuntu-latest
     needs: [test, build, deadcode]
+    # setup-node writes an .npmrc that references this variable, and yarn fails on it when unset
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -212,8 +215,6 @@ jobs:
       - name: Publish Release
         uses: LumaKernel/npm-release-pack-action@v1.0.1
         id: release
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_command: npm publish --access public
