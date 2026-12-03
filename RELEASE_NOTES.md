@@ -1,6 +1,6 @@
 # Release notes (draft)
 
-## 3.0.4
+## 3.0.5
 
 ### Changes
 - Declare `engines.node` as `20 || >=22`, the range the bundled `minimatch` 11 already requires.
