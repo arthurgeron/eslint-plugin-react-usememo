@@ -150,7 +150,7 @@ npm install @arthurgeron/eslint-plugin-react-usememo --save-dev
 
 ## Compatibility
 
-This plugin targets ESLint v9+ (flat config). ESLint v8 is no longer supported. The package exposes named exports only.
+This plugin targets ESLint v9+ (flat config). ESLint v8 is no longer supported. Node 20 or Node 22 and newer is required. The package exposes named exports only.
 
 ### ESLint v9 Configuration (eslint.config.js)
 
