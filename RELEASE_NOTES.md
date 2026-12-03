@@ -1,5 +1,11 @@
 # Release notes (draft)
 
+## 3.0.4
+
+### Changes
+- Declare `engines.node` as `20 || >=22`, the range the bundled `minimatch` 11 already requires.
+- Run CI and releases on Node 26 and update the GitHub Actions used by the workflows.
+
 ## 3.0.3
 
 ### Changes
