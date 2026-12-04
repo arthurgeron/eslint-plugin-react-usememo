@@ -209,15 +209,15 @@ jobs:
         run: |
           NAME=$(node -p "require('./package.json').name")
           VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
           if npm view "$NAME@$VERSION" version > /dev/null 2>&1; then
             echo "$NAME@$VERSION is already published, skipping"
             exit 0
           fi
           npm publish --access public
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
 
       - name: Create GitHub release
-        if: steps.publish.outputs.version
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v${{ steps.publish.outputs.version }}" --target "$GITHUB_SHA" --generate-notes
+          TAG: v${{ steps.publish.outputs.version }}
+        run: gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes
