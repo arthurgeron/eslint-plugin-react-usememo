@@ -1,5 +1,10 @@
 # Release notes (draft)
 
+## 3.1.0
+
+### Changes
+- ESLint 10 is supported alongside ESLint 9. The `eslint` peer dependency range is now `^9.0.0 || ^10.0.0`.
+
 ## 3.0.7
 
 ### Changes
