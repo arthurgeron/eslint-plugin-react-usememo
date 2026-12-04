@@ -175,35 +175,27 @@ jobs:
     name: Release version
     runs-on: ubuntu-latest
     needs: [test, build, deadcode]
-    # setup-node writes an .npmrc that references this variable, and yarn fails on it when unset
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    permissions:
+      contents: write # create the tag and GitHub release
+      id-token: write # npm trusted publishing (OIDC)
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
-          
+
       - name: Read .tool-versions
         id: tool-versions
         run: |
           NODE_VERSION=$(grep "nodejs" .tool-versions | awk '{print $2}')
-          YARN_VERSION=$(grep "yarn" .tool-versions | awk '{print $2}')
           echo "node_version=$NODE_VERSION" >> $GITHUB_OUTPUT
-          echo "yarn_version=$YARN_VERSION" >> $GITHUB_OUTPUT
 
       - name: Use Node.js from .tool-versions
         uses: actions/setup-node@v7
         with:
           node-version: ${{ steps.tool-versions.outputs.node_version }}
-          cache: 'yarn'
-          cache-dependency-path: '**/yarn.lock'
           registry-url: 'https://registry.npmjs.org'
-          scope: '@arthurgeron'
-          
-      - name: Setup Yarn from .tool-versions
-        run: |
-          npm install -g yarn@${{ steps.tool-versions.outputs.yarn_version }}
+          package-manager-cache: false
 
       - name: Restore node_modules
         uses: actions/cache@v6
@@ -212,10 +204,20 @@ jobs:
           path: node_modules
           key: ${{ runner.os }}-${{ hashFiles('**/yarn.lock') }}
 
-      - name: Publish Release
-        uses: LumaKernel/npm-release-pack-action@v1.0.1
-        id: release
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_command: npm publish --access public
-          generate_release_notes: true
+      - name: Publish to npm
+        id: publish
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version > /dev/null 2>&1; then
+            echo "$NAME@$VERSION is already published, skipping"
+            exit 0
+          fi
+          npm publish --access public
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Create GitHub release
+        if: steps.publish.outputs.version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ steps.publish.outputs.version }}" --target "$GITHUB_SHA" --generate-notes

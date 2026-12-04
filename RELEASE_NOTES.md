@@ -1,5 +1,10 @@
 # Release notes (draft)
 
+## 3.0.6
+
+### Changes
+- Publish through npm trusted publishing (OIDC) instead of a stored npm token. Releases now carry provenance attestations.
+
 ## 3.0.5
 
 ### Changes
