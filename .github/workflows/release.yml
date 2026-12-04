@@ -204,6 +204,12 @@ jobs:
           path: node_modules
           key: ${{ runner.os }}-${{ hashFiles('**/yarn.lock') }}
 
+      - name: Install Dependencies
+        if: steps.restore-build.outputs.cache-hit != 'true'
+        run: npx --yes yarn@$(awk '/yarn/{print $2}' .tool-versions) install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: '' # yarn fails on the .npmrc from setup-node when this is unset
+
       - name: Publish to npm
         id: publish
         run: |

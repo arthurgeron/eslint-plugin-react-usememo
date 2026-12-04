@@ -1,5 +1,10 @@
 # Release notes (draft)
 
+## 3.0.7
+
+### Changes
+- The release job installs dependencies when the `node_modules` cache entry is missing. No change to the published code.
+
 ## 3.0.6
 
 ### Changes
