@@ -93,6 +93,9 @@ jobs:
       - name: Run tests
         run: yarn test
 
+      - name: Run tests on ESLint 9
+        run: yarn add --dev eslint@^9 --no-lockfile && yarn test
+
   build:
     name: Test build
     runs-on: ubuntu-latest

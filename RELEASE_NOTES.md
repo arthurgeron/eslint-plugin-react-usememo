@@ -1,5 +1,10 @@
 # Release notes (draft)
 
+## 3.1.2
+
+### Changes
+- The release workflow tests against ESLint 9 as well as ESLint 10 before publishing. No change to the published code.
+
 ## 3.1.1
 
 ### Changes
