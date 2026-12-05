@@ -1,5 +1,10 @@
 # Release notes (draft)
 
+## 3.1.1
+
+### Changes
+- The plugin is now developed and type-checked against ESLint 10. ESLint 9 stays supported and is still tested in CI. No behaviour change.
+
 ## 3.1.0
 
 ### Changes

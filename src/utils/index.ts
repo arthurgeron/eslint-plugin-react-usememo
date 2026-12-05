@@ -296,15 +296,14 @@ function getIdentifierMemoStatus(
 	const { name } = identifierNode;
 	const variableInScope = getVariableInScope(context, identifierNode, name);
 	if (variableInScope === undefined) return { status: MemoStatus.Memoized };
-	const [{ node }] = variableInScope.defs;
-	const isProps =
-		node?.id?.type === "Identifier" &&
-		(isComponentName(node.id.name) || getIsHook(node.id));
+	const node = variableInScope.defs[0].node as TSESTree.Node;
+	const id = "id" in node && node.id?.type === "Identifier" ? node.id : undefined;
+	const isProps = id && (isComponentName(id.name) || getIsHook(id));
 	if (isProps) {
 		return undefined;
 	}
 
-	const isFunctionParameter = node?.id?.name !== name;
+	const isFunctionParameter = id?.name !== name;
 	if (node.type === "FunctionDeclaration")
 		return {
 			node: node,
@@ -321,7 +320,7 @@ function getIdentifierMemoStatus(
 	) {
 		return { node: node.parent, status: MemoStatus.UnsafeLet };
 	}
-	return getExpressionMemoStatus(context, node.init);
+	return getExpressionMemoStatus(context, node.init as TSESTree.Expression);
 }
 
 function getInvalidContextReport(expression: TSESTree.Expression) {
