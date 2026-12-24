@@ -1,5 +1,10 @@
 # Release notes (draft)
 
+## 3.1.3
+
+### Changes
+- Development, CI and the release workflow use Node.js 26.15.1, which fixes CVE-2026-143945. No change to the published code.
+
 ## 3.1.2
 
 ### Changes
